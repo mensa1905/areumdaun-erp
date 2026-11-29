@@ -169,7 +169,8 @@ function Weekly() {
         </div>
 
         <div className="mt-4 scroll-x">
-          <table className="w-full min-w-[760px] border-separate border-spacing-y-1.5">
+          <p className="mb-2 text-[11.5px] text-ink-400 sm:hidden">→ 표를 옆으로 넘기면 나머지 요일을 볼 수 있습니다.</p>
+          <table className="w-full min-w-[680px] border-separate border-spacing-y-1.5">
             <thead>
               <tr>
                 <th className="th sticky left-0 bg-white">어르신 / 담당</th>
@@ -197,7 +198,7 @@ function Weekly() {
                       <p className="text-[13px] font-semibold text-ink-800">
                         {r.id} {r.name}
                       </p>
-                      <p className="text-[10.5px] text-ink-400">{r.staffIds.map((id) => state.staff.find((s) => s.id === id)?.name).join(', ') || '미배정'}</p>
+                      <p className="hidden text-[10.5px] text-ink-400 sm:block">{r.staffIds.map((id) => state.staff.find((s) => s.id === id)?.name).join(', ') || '미배정'}</p>
                     </td>
                     {dates.map((d, i) => (
                       <td key={d} className={cx('border border-ink-200/70 bg-white p-1 text-center', d === today && 'bg-brand-50/40')}>

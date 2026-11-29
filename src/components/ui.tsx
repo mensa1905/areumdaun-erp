@@ -257,16 +257,16 @@ export function AiAssist({
       </div>
 
       {open && (
-        <div className="mt-2 animate-in rounded-xl border border-accent-200 bg-accent-50/70 p-3.5">
-          <div className="mb-1.5 flex items-center justify-between">
+        <div className="mt-2.5 animate-in rounded-xl border border-accent-200 bg-white p-3.5 shadow-sm">
+          <div className="mb-2 flex items-center justify-between gap-2">
             <span className="text-[11.5px] font-bold text-accent-700">
               {labels.find((l) => l.key === open)?.label} 결과 — 읽어 보고 적용하세요
             </span>
-            <button onClick={() => setOpen(null)} className="text-[11.5px] font-semibold text-ink-400 hover:text-ink-600">
+            <button onClick={() => setOpen(null)} className="shrink-0 text-[11.5px] font-semibold text-ink-400 hover:text-ink-600">
               닫기
             </button>
           </div>
-          <p className="whitespace-pre-wrap text-[13px] leading-relaxed text-ink-800">{result}</p>
+          <p className="whitespace-pre-wrap text-[13.5px] leading-[1.75] text-ink-800">{result}</p>
           <div className="mt-2.5 flex flex-wrap gap-1.5">
             <button
               className="btn-primary btn-xs"
