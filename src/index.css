@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ink-50 text-ink-800 font-sans antialiased;
+    letter-spacing: -0.01em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-ink-900;
+    letter-spacing: -0.025em;
+  }
+
+  /* 시원한 스크롤 */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #c6ceda transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: #d5dbe4;
+    border-radius: 999px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font-family: inherit;
+  }
+
+  textarea {
+    line-height: 1.7;
+  }
+
+  :focus-visible {
+    outline: 2px solid #25a396;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-ink-200/70 bg-white shadow-card;
+  }
+
+  .card-pad {
+    @apply p-5 sm:p-6;
+  }
+
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-[13.5px] font-semibold transition
+      active:translate-y-[0.5px] disabled:cursor-not-allowed disabled:opacity-45;
+  }
+  .btn-primary {
+    @apply btn bg-brand-600 text-white shadow-sm hover:bg-brand-700;
+  }
+  .btn-accent {
+    @apply btn bg-accent-600 text-white shadow-sm hover:bg-accent-700;
+  }
+  .btn-ghost {
+    @apply btn border border-ink-200 bg-white text-ink-700 hover:border-ink-300 hover:bg-ink-50;
+  }
+  .btn-soft {
+    @apply btn bg-brand-50 text-brand-700 hover:bg-brand-100;
+  }
+  .btn-ai {
+    @apply btn border border-accent-200 bg-accent-50 text-accent-700 hover:border-accent-300 hover:bg-accent-100;
+  }
+  .btn-xs {
+    @apply rounded-lg px-2.5 py-1 text-[12px] font-semibold;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-ink-200 bg-white px-3.5 py-2.5 text-[14px] text-ink-800 placeholder:text-ink-400
+      transition focus:border-brand-400 focus:outline-none focus:ring-4 focus:ring-brand-100;
+  }
+
+  .label {
+    @apply mb-1.5 block text-[12.5px] font-semibold text-ink-500;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11.5px] font-semibold;
+  }
+
+  .tab {
+    @apply relative whitespace-nowrap rounded-xl px-3.5 py-2 text-[13.5px] font-semibold text-ink-500 transition hover:bg-white hover:text-ink-800;
+  }
+  .tab-active {
+    @apply bg-white text-ink-900 shadow-sm ring-1 ring-ink-200/80;
+  }
+
+  .th {
+    @apply whitespace-nowrap px-3 py-2.5 text-left text-[12px] font-semibold uppercase tracking-wide text-ink-500;
+  }
+  .td {
+    @apply px-3 py-2.5 text-[13.5px] text-ink-700;
+  }
+
+  .row-hover {
+    @apply transition hover:bg-ink-50/80;
+  }
+
+  .section-title {
+    @apply text-[15px] font-bold text-ink-900;
+  }
+  .section-sub {
+    @apply mt-0.5 text-[12.5px] leading-relaxed text-ink-500;
+  }
+}
+
+@layer utilities {
+  .scroll-x {
+    overflow-x: auto;
+  }
+  .animate-in {
+    animation: fadeUp 0.24s ease-out both;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ───────── 인쇄 ───────── */
+.print-layer {
+  display: none;
+}
+
+@media print {
+  body {
+    background: #fff !important;
+  }
+  #root {
+    display: none !important;
+  }
+  .print-layer {
+    display: block !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-root {
+    position: static !important;
+    display: block !important;
+    inset: auto !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+  }
+  .print-page {
+    page-break-after: always;
+  }
+  @page {
+    size: A4;
+    margin: 16mm 14mm;
+  }
+}
